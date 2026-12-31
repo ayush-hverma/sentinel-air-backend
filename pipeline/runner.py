@@ -29,8 +29,22 @@ from pipeline.perceive import (
 from pipeline.rules import RulesFile, evaluate_visit_rules, load_rules, parse_iso_timestamp
 from pipeline.store import Store
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = REPO_ROOT / "data"
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = BACKEND_DIR.parent
+
+
+def _resolve_data_dir() -> Path:
+    """Locate the data directory for both repo-root and backend-only deployments."""
+    env_dir = os.getenv("DATA_DIR", "").strip()
+    if env_dir:
+        return Path(env_dir)
+    for candidate in (BACKEND_DIR / "data", REPO_ROOT / "data"):
+        if (candidate / "rules.yaml").is_file():
+            return candidate
+    return BACKEND_DIR / "data"
+
+
+DATA_DIR = _resolve_data_dir()
 CLIPS_DIR = DATA_DIR / "clips"
 CACHE_DIR = DATA_DIR / "cache"
 TELEMETRY_PATH = DATA_DIR / "telemetry.json"
