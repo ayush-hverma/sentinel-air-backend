@@ -58,10 +58,14 @@ def create_app(context: PipelineContext | None = None) -> FastAPI:
         lifespan=lifespan,
     )
 
-    # Allow split deployments (e.g. Netlify frontend + Render backend) when CORS_ORIGINS is set.
+    # Allow split deployments (Netlify frontend + Render backend).
     raw_origins = os.getenv("CORS_ORIGINS", "").strip()
     if raw_origins:
-        origins = [o.strip() for o in raw_origins.split(",") if o.strip()]
+        origins = [o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip()]
+    else:
+        origins = ["https://sentinel-air.netlify.app"]
+
+    if origins:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
