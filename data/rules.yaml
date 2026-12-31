@@ -1,0 +1,88 @@
+# Security and safety rules for the Drone Security Analyst Agent.
+# Thresholds, zones, time windows, and visit gaps live here — never in code.
+
+visit_gap_seconds: 60
+
+zones:
+  - gate
+  - garage
+  - yard
+  - perimeter
+  - loading_bay
+  - driveway
+  - unknown
+
+rules:
+  - id: person_at_gate_after_hours
+    name: Person at gate after hours
+    description: Person detected in the gate zone during overnight hours (window may cross midnight).
+    object_types:
+      - person
+    zones:
+      - gate
+    time_window:
+      start: "22:00"
+      end: "05:00"
+    min_dwell_seconds: 0
+    min_visits: 1
+    severity: high
+    action: "Review footage immediately and notify on-site security."
+
+  - id: person_loitering
+    name: Person loitering
+    description: Person remains in the same zone beyond the configured dwell threshold.
+    object_types:
+      - person
+    zones: []
+    time_window: null
+    min_dwell_seconds: 10
+    min_visits: 1
+    severity: high
+    action: "Verify identity of individual and dispatch guard if unauthorized."
+
+  - id: repeat_vehicle_visit
+    name: Repeat vehicle visit
+    description: Vehicle entity returns to the same zone for a second or subsequent visit.
+    object_types:
+      - truck
+      - car
+      - van
+      - pickup
+      - vehicle
+    zones: []
+    time_window: null
+    min_dwell_seconds: 0
+    min_visits: 2
+    severity: medium
+    action: "Confirm delivery schedule or recurring vehicle authorization."
+
+  - id: vehicle_after_hours
+    name: Vehicle activity after hours
+    description: Vehicle observed anywhere on the property during overnight hours.
+    object_types:
+      - truck
+      - car
+      - van
+      - pickup
+      - vehicle
+    zones: []
+    time_window:
+      start: "22:00"
+      end: "05:00"
+    min_dwell_seconds: 0
+    min_visits: 1
+    severity: medium
+    action: "Check gate access logs for authorized overnight entry."
+
+  - id: perimeter_person_activity
+    name: Person near perimeter
+    description: Person spotted along the property perimeter.
+    object_types:
+      - person
+    zones:
+      - perimeter
+    time_window: null
+    min_dwell_seconds: 0
+    min_visits: 1
+    severity: low
+    action: "Log activity and inspect perimeter fence integrity."

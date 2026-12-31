@@ -1,0 +1,34 @@
+{
+  "clips": [
+    {
+      "id": "warehouse_gate",
+      "filename": "12399566-uhd_2560_1440_30fps.mp4",
+      "label": "Warehouse Gate (Daytime)",
+      "zone": "gate",
+      "start_time": "2026-06-01T10:00:00",
+      "simulated_altitude_m": 28,
+      "simulated_lat": 18.5204,
+      "simulated_lon": 73.8567
+    },
+    {
+      "id": "truck_yard_night",
+      "filename": "13450403_2560_1440_60fps.mp4",
+      "label": "Truck Yard (After Hours)",
+      "zone": "yard",
+      "start_time": "2026-06-01T00:01:00",
+      "simulated_altitude_m": 22,
+      "simulated_lat": 18.5209,
+      "simulated_lon": 73.8571
+    },
+    {
+      "id": "equipment_garage",
+      "filename": "8783353-hd_1920_1080_30fps.mp4",
+      "label": "Equipment Garage (Afternoon)",
+      "zone": "garage",
+      "start_time": "2026-06-01T14:00:00",
+      "simulated_altitude_m": 32,
+      "simulated_lat": 18.5212,
+      "simulated_lon": 73.8562
+    }
+  ]
+}
